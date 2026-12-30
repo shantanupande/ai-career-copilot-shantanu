@@ -575,5 +575,35 @@ function displayResults(analysis) {
 }
 </script>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+async function readFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const box = document.getElementById('resume');
+  box.value = 'Reading file, please wait...';
+  try {
+    let text = '';
+    if (file.name.toLowerCase().endsWith('.pdf')) {
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await (await pdf.getPage(i)).getTextContent();
+        text += page.items.map(x => x.str).join(' ') + '\n';
+      }
+    } else {
+      text = (await Tesseract.recognize(file, 'eng')).data.text;
+    }
+    box.value = text.trim();
+    if (!box.value) alert('No text found. If this is a scanned PDF, upload it as a JPG.');
+  } catch (e) {
+    box.value = '';
+    alert('Could not read this file.');
+  }
+}
+</script>
+
 </body>
 </html>
