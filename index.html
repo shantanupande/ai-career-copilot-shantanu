@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Career Copilot — Resume Analyzer</title>
+<title>Fresher Career Coach — Resume Analyzer</title>
 <style>
 /* ══════════════════════════════════════════
    🎨 CUSTOMIZE YOUR BRAND COLORS HERE
@@ -11,8 +11,8 @@
    ═══════════════════════════════════════════ */
 :root {
   --primary: #0f172a;      /* Dark navy (header, text) */
-  --accent: #ea580c;       /* Orange (buttons, highlights) */
-  --accent-hover: #c2410c; /* Darker orange on hover */
+  --accent:  #10b981;     /* Orange (buttons, highlights) */
+  --accent-hover: #059669; /* Darker orange on hover */
   --bg: #f8fafc;           /* Page background */
   --card: #ffffff;         /* Card background */
   --text: #1e293b;         /* Main text */
@@ -359,7 +359,7 @@ footer a:hover { text-decoration: underline; }
 
 <header>
   <!-- ✏️ CUSTOMIZE: Change your app name here -->
-  <h1>AI Career <span>Copilot</span></h1>
+ <h1>Fresher Career <span>Coach</span></h1>
   <p>Paste your resume and a job description. Get instant, AI-powered feedback to land your dream job.</p>
   <div class="badge">POWERED BY GEMINI AI</div>
 </header>
@@ -370,6 +370,7 @@ footer a:hover { text-decoration: underline; }
   <div class="input-grid">
     <div class="input-card">
       <h3><span class="icon">📄</span> Your Resume</h3>
+      <input type="file" accept=".pdf,.jpg,.jpeg,.png" onchange="readFile(this)">
       <textarea id="resume" placeholder="Paste your full resume text here...&#10;&#10;Include:&#10;- Your name and contact&#10;- Work experience&#10;- Skills&#10;- Education&#10;- Projects"></textarea>
     </div>
     <div class="input-card">
@@ -393,7 +394,7 @@ footer a:hover { text-decoration: underline; }
 
 <footer>
   <!-- ✏️ CUSTOMIZE: Change footer text to your name -->
-  <p>Built by <strong>[Your Name]</strong> · ApnoAI AI/ML Intern · October 2026</p>
+  <p>Built by <strong>Shantanu Pande</strong> · ApnoAI AI/ML Intern · October 2026</p>
   <p style="margin-top: 6px;">Powered by Google Gemini API · <a href="https://apnoai.com">apnoai.com</a></p>
 </footer>
 
